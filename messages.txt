@@ -1,0 +1,15 @@
+Name: mow
+Email: mow@gmail.com
+Rating: 5/5
+Message: asdfghjk
+-----------------
+Name: sreela
+Email: sreela@gmail.com
+Rating: 3/5
+Message: asdfbnm,
+-----------------
+Name: Midhuna
+Email: midhuna.anandh@gmail.com
+Rating: 5/5
+Message: Great website...and ice cream!
+-----------------

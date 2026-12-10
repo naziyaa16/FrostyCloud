@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FrostyCloud</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+</head>
+<body class="home">
+<div class="hero">
+    <!-- 🎥 VIDEO -->
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="videos/bg.mp4.mp4" type="video/mp4">
+    </video>
+    <img src="images/logo.png" class="logo-img">
+
+<h3 class="tagline">
+Discover Pure Joy In Every Bite 🍦
+</h3>
+<p class="subtext">Crafted with love. Served with joy.</p>
+<br>
+<!-- 🍨 FLAVOURS GRID -->
+<div class="flavour-grid">
+
+    <img src="images/mango.png" onclick="showFlavour('Mango', 'Sweet tropical delight')" />
+    <img src="images/choco.png" onclick="showFlavour('Chocolate', 'Rich cocoa indulgence')" />
+    <img src="images/berry.png" onclick="showFlavour('Berry', 'Fresh fruity burst')" />
+    <img src="images/vanilla.png" onclick="showFlavour('Vanilla', 'Classic smooth taste')" />
+    <img src="images/pista.png" onclick="showFlavour('Pista', 'Nutty premium flavour')" />
+
+</div>
+
+<!-- 🚀 BUTTON -->
+<div class="center">
+    <button class="start-btn" onclick="goToLogin()">Get Started</button>
+</div>
+</div>
+<div class="reviews">
+
+    <h2>💬 What Our Customers Say</h2>
+
+    <div class="review-cards">
+        <div class="review">
+            ⭐⭐⭐⭐⭐  
+            <p>“Best ice cream in Erode! Super fresh and tasty.”</p>
+            <h4>- Priya</h4>
+        </div>
+
+        <div class="review">
+            ⭐⭐⭐⭐☆  
+            <p>“Loved the pista flavour. Very creamy!”</p>
+            <h4>- Arjun</h4>
+        </div>
+
+        <div class="review">
+            ⭐⭐⭐⭐⭐  
+            <p>“Feels homemade. Will order again!”</p>
+            <h4>- Kavin</h4>
+        </div>
+    </div>
+
+</div>
+
+<div class="features">
+
+    <h2>✨ Why FrostyCloud?</h2>
+
+    <div class="feature-box">
+        <div>🍦 Freshly Made Daily</div>
+        <div>🌿 Natural Ingredients</div>
+        <div>💖 Made with Love</div>
+        <div>🍨 Smooth & Creamy</div>
+    </div>
+
+</div>
+
+
+<!-- 🍦 POPUP -->
+
+<div class="cta">
+    <h2>Ready to Build Your Ice Cream? 🍨</h2>
+    <button onclick="goToLogin()">Start Now</button>
+</div>
+
+<div id="flavourOverlay" class="flavour-overlay">
+    <div class="flavour-popup">
+        <h2 id="flavourTitle"></h2>
+        <p id="flavourDesc"></p>
+        <button onclick="closeFlavour()">Close</button>
+    </div>
+</div>
+<script src="home.js"></script>
+
+</body>
+</html>

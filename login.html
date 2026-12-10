@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FrostyCloud Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+</head>
+<body class="login-page">
+
+<div class="auth-wrapper">
+<div class="auth-box">
+
+<h1>🍦 FrostyCloud</h1>
+
+<div class="tabs">
+    <button onclick="showForm('login')">Sign In</button>
+    <button onclick="showForm('signup')">Sign Up</button>
+</div>
+
+<!-- SIGN IN -->
+<div id="loginForm">
+    <h3>Sign In</h3>
+
+    <input type="text" id="loginUser" placeholder="Username">
+    
+    <!-- 👁 SHOW/HIDE PASSWORD -->
+    <div class="password-box">
+        <input type="password" id="loginPass" placeholder="Password">
+        <span onclick="togglePassword('loginPass')">👁</span>
+    </div>
+
+    <button onclick="signIn()">Login</button>
+    <p id="loginMsg"></p>
+</div>
+
+<!-- SIGN UP -->
+<div id="signupForm" class="hidden">
+    <h3>Sign Up</h3>
+
+    <input type="text" id="su_user" placeholder="Username">
+
+    <!-- LIVE EMAIL VALIDATION -->
+    <input type="email" id="su_email" placeholder="Email">
+
+    <!-- 🔐 PASSWORD WITH STRENGTH -->
+    <div class="password-box">
+        <input type="password" id="su_pass" placeholder="Password" oninput="checkPasswordStrength()">
+        <span onclick="togglePassword('su_pass')">👁</span>
+    </div>
+
+    <!-- PASSWORD STRENGTH BAR -->
+    <div id="strengthBar">
+        <div id="strengthFill"></div>
+    </div>
+    <p id="passMsg"></p>
+
+    <!-- LIVE PHONE VALIDATION -->
+    <input type="text" id="su_phone" placeholder="Phone Number" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+    
+    <div class="dob-wrapper">
+    <input type="date" id="su_dob">
+    <span class="dob-tooltip">Enter DOB</span>
+</div>
+
+    <button onclick="signUp()">Register</button>
+    <p id="signupMsg"></p>
+
+</div>
+
+</div>
+
+</div>
+<a href="home.html" class="home-btn">
+    <img src="images/home.png" alt="Home">
+</a>
+<script src="renderer.js"></script>
+
+</body>
+</html>

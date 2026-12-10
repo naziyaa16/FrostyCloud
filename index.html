@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ice Cream Cloud Kitchen</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="container">
+
+    <nav class="sidebar">
+        <h2>Scoop Studio</h2>
+        <button onclick="showPage('order')">Build Your Order</button>
+        <button onclick="showPage('video')">Behind the Scenes</button>
+        <button onclick="showPage('contact')">Contact Us</button>
+        <button onclick="logout()">Log Out</button>
+    </nav>
+
+    <main class="content">
+
+    <!-- ORDER PAGE -->
+    <section id="page-order" class="active">
+
+        <div class="bento-grid">
+
+            <div class="controls card">
+                <h3>1. Choose Base</h3>
+                <p id="orderMsg" style="color:red; margin-top:10px;"></p>
+                <div class="button-group">
+                    <button onclick="setBase('cone', 20)">Cone (₹20)</button>
+                    <button onclick="setBase('cup', 10)">Cup (₹10)</button>
+                </div>
+
+                <h3>2. Add Flavors (₹40)</h3>
+                <div class="button-group">
+                    <button style="background:#FFCC33" onclick="addScoop('#FFCC33','Mango')">Mango</button>
+                    <button style="background:#4B2C20;color:white" onclick="addScoop('#4B2C20','Choco')">Choco</button>
+                    <button style="background:#FFB2D1" onclick="addScoop('#FFB2D1','Strawberry')">Berry</button>
+                    <button style="background:#F3E5AB" onclick="addScoop('#F3E5AB','Vanilla')">Vanilla</button>
+                    <button style="background:#90EE90" onclick="addScoop('#90EE90','Pista')">Pista</button>
+                </div>
+
+                <h3>3. Toppings (₹15)</h3>
+                <div class="button-group">
+                    <button onclick="addTopping('Sprinkles','#FF69B4')">Sprinkles</button>
+                    <button onclick="addTopping('ChocoChips','#2C1505')">Choco Chips</button>
+                </div>
+            </div>
+
+            <div class="canvas-container card">
+                <canvas id="iceCreamCanvas" width="500" height="500"></canvas>
+
+                <div id="liveOrder" class="order-list">
+                    <h4>Current Build:</h4>
+                    <ul id="orderItems"></ul>
+                    <button class="btn-place" onclick="generateBill()">Confirm & Generate Bill</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="billArea" class="card" style="display:none; margin-top:20px;">
+            <h3>Final Invoice</h3>
+            <table id="billTable" border="1" style="width:100%; border-collapse: collapse;">
+                <thead>
+                    <tr><th>Item</th><th>Price</th></tr>
+                </thead>
+                <tbody id="billBody"></tbody>
+                <tfoot>
+                    <tr><td>Total</td><td id="totalPrice">₹0</td></tr>
+                </tfoot>
+            </table>
+
+            <button type="button" id="placeOrderBtn" 
+    onclick="placeOrder()" 
+    style="display:none; margin-top:15px;">
+    Place Order
+</button>
+
+
+
+    </section>
+
+    <!-- VIDEO PAGE -->
+    <section id="page-video">
+        <div class="card">
+            <h2>Behind the Scenes 🎥</h2>
+            <video width="500" controls>
+                <source src="videos/making.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+   <section id="page-contact">
+
+<div class="card">
+    <h2>📍 Contact Us</h2>
+
+    <p><b>Shop Name:</b> FrostyCloud Ice Cream</p>
+    <p><b>Location:</b> Erode, Tamil Nadu</p>
+    <p><b>Phone:</b> +91 9361612575</p>
+    <p><b>Email:</b> frostycloud@gmail.com</p>
+    <p><b>Hours:</b> 11:00 AM – 10:00 PM</p>
+</div>
+
+<div class="card" style="margin-top:20px;">
+    <h3>💬 Feedback / Complaints</h3>
+
+    <input type="text" id="custName" placeholder="Your Name">
+    <input type="email" id="custEmail" placeholder="Your Email">
+    <div id="ratingBox">
+    <span onclick="setRating(1)">⭐</span>
+    <span onclick="setRating(2)">⭐</span>
+    <span onclick="setRating(3)">⭐</span>
+    <span onclick="setRating(4)">⭐</span>
+    <span onclick="setRating(5)">⭐</span>
+</div>
+
+<p id="ratingText">Rating: 0</p>
+    <textarea id="custMsg" placeholder="Write your feedback / complaint..." 
+              style="width:100%; height:100px;"></textarea>
+
+    <button onclick="submitMessage()">Submit</button>
+
+    <p id="contactMsg"></p>
+</div>
+
+</section>
+
+    </main>
+</div>
+<div id="successOverlay" class="overlay">
+    <div class="delivery-guy">🛵 Order Placed Successfully!</div>
+</div>
+
+
+
+<script src="renderer.js"></script>
+
+<script>
+function showPage(page) {
+    document.querySelectorAll("section").forEach(sec => {
+        sec.classList.remove("active");
+    });
+    document.getElementById("page-" + page).classList.add("active");
+}
+
+function validateContact() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+
+    if (!name || !email) {
+        document.getElementById("contactMsg").innerHTML = "All fields required!";
+    } else {
+        document.getElementById("contactMsg").innerHTML = "Message sent!";
+    }
+}
+</script>
+
+</body>
+</html>

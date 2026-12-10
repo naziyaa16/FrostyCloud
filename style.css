@@ -1,0 +1,552 @@
+:root {
+    --pastel-bg: #fdf6f0;
+    --card-bg: #ffffff;
+    --accent: #ffb7b2;
+}
+
+/* BODY */
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: var(--pastel-bg);
+    margin: 0;
+}
+body.home {
+    background: #f5efe6;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+}
+
+/* BUTTONS */
+button {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #eee;
+    transition: 0.3s;
+    margin: 5px;
+}
+button:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* INPUTS */
+input {
+    margin: 5px;
+    padding: 8px;
+    width: 90%;
+}
+
+textarea {
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    resize: none;
+}
+
+/* MAIN LAYOUT */
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: #fff;
+    padding: 20px;
+    border-right: 2px solid #eee;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* CONTENT (SCROLL FIX ADDED) */
+.content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;   /* IMPORTANT FIX */
+}
+
+/* PAGE SWITCHING */
+section {
+    display: none;
+}
+
+section.active {
+    display: block;
+}
+
+/* BENTO GRID */
+.bento-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+}
+
+/* CARD */
+.card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 24px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* GROUP BUTTONS */
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* HIDE */
+.hidden {
+    display: none;
+}
+
+.overlay {
+    display: none;   /* stays hidden initially */
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(255,183,178,0.9);
+    z-index: 9999;
+
+    justify-content: center;
+    align-items: center;
+
+    font-size: 2rem;
+    color: white;
+
+    
+}
+
+/* LOGIN CENTER (added) / center screen*/
+.auth-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CARD */
+.auth-box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* TABS */
+.tabs {
+    margin-bottom: 15px;
+}
+
+/* INPUTS */
+.auth-box input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTONS */
+.auth-box button {
+    width: 95%;
+    margin-top: 10px;
+}
+
+
+
+
+/* VALIDATION COLORS */
+.valid {
+    border: 2px solid green;
+}
+.invalid {
+    border: 2px solid red;
+}
+
+/* PASSWORD BOX */
+.password-box {
+    position: relative;
+}
+.password-box span {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    cursor: pointer;
+}
+
+/* STRENGTH BAR */
+#strengthBar {
+    width: 90%;
+    height: 8px;
+    background: #eee;
+    margin: 5px auto;
+    border-radius: 5px;
+}
+#strengthFill {
+    height: 100%;
+    width: 0%;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.login-page {
+    background: url("images/bg.jpeg") no-repeat center center/cover;
+    height: 100vh;
+}
+
+/* ORDER LIST */
+.order-list {
+    margin-top: 10px;
+}
+
+/* PLACE BUTTON */
+.btn-place {
+    margin-top: 10px;
+    background: var(--accent);
+    color: white;
+}
+
+/* BILL TABLE */
+table {
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+}
+
+
+
+#billTable thead {
+    background: #ffb7b2;
+    color: white;
+}
+
+#billTable tfoot {
+    background: #ffd1cc;
+    font-weight: bold;
+}
+
+#billTable tbody tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+#billTable tbody tr:hover {
+    background: #ffe5e0;
+}
+
+#orderMsg {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+#page-contact input {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+#ratingBox span {
+    font-size: 2rem;
+    cursor: pointer;
+    color: #ccc;
+    transition: 0.2s;
+}
+
+#ratingBox span.active {
+    color: gold;
+}
+
+.hero {
+    position: relative;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    text-align: center;
+    overflow: hidden;
+
+    padding-top: 100px;
+    gap: 10px;
+
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.5); /* adjust brightness */
+    z-index: 1;
+}
+
+.hero * {
+    position: relative;
+    z-index: 2;
+}
+
+.hero .tagline {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 5px 0;
+}
+
+.subtext {
+    color: #ddd;
+    margin-top: 10px;
+}
+
+.bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.logo-img {
+    width: 300px;
+    margin-bottom: 10px;
+}
+
+.flavour-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.flavour-grid img {
+    width: 120px;
+    cursor: pointer;
+    transition: 0.3s;
+    filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.4));
+}
+
+.flavour-grid img:hover {
+    transform: scale(1.1);
+}
+
+.start-btn {
+    margin-top: 30px;
+    padding: 15px 35px;
+    background: #ffb7b2;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.start-btn:hover {
+    transform: scale(1.05);
+}
+
+.review-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.review {
+    background: white;
+    padding: 15px;
+    width: 250px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.features {
+    margin-top: 60px;
+}
+
+.feature-box {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    font-size: 1.2rem;
+}
+
+.cta {
+    margin-top: 80px;
+    padding: 40px;
+}
+
+.cta button {
+    background: #ffb7b2;
+    padding: 12px 25px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+.tagline {
+    color: #1e5c3a;
+    margin: 40px;
+}
+
+.reviews {
+    margin-top: 80px;
+}
+
+.reviews, .features {
+    font-family: 'Inter', sans-serif;
+}
+
+/* POPUP */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.popup-content {
+    background: white;
+    padding: 20px;
+    margin: 150px auto;
+    width: 300px;
+    border-radius: 10px;
+}
+
+.flavour-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.6);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 999999;  /* 🔥 ensures it's always on top */
+}
+
+.flavour-popup {
+    background: white;
+    padding: 25px 35px;
+    border-radius: 20px;
+    text-align: center;
+    width: 300px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+
+.delivery-guy {
+    font-size: 2rem;
+    color: white;
+    font-weight: bold;
+}
+
+
+/* CANVAS */
+canvas {
+    background: #fafafa;
+    border-radius: 15px;
+    width: 100%;
+}
+
+.dob-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.dob-tooltip {
+    visibility: hidden;
+    opacity: 0;
+
+    position: absolute;
+    top: -30px;
+    left: 10px;
+
+    background: black;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+
+    transition: opacity 0.3s;
+}
+
+.dob-wrapper:hover .dob-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+
+
+.home-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.home-btn img {
+    height: 70px;   /* adjust if needed */
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.home-btn img:hover {
+    transform: scale(1.1);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
